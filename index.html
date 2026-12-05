@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thi giữa khoá HSK4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* trang học viên */
+#app{min-height:100%}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.seal{width:52px;height:52px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font:700 26px "Noto Sans SC",sans-serif;flex:none}
+.rules{margin:12px 0;padding-left:1.2em}.rules li{margin:.35em 0}
+.code-in{font-size:22px!important;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+/* thanh trên cùng khi thi */
+.bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1280px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar .sec{font-weight:700;font-size:17px}
+.timer{font:700 22px/1 "Be Vietnam Pro",sans-serif;font-variant-numeric:tabular-nums;padding:6px 12px;border-radius:8px;background:var(--brand2);color:var(--brand)}
+.timer.low{background:var(--redbg);color:var(--red)}
+.who{font-size:14px;color:var(--mute)}
+.layout{max-width:1280px;margin:auto;padding:16px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.navq{position:static!important}}
+.navq{position:sticky;top:76px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+.navq h4{margin:10px 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.navq h4:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.grid button{height:36px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:14px;position:relative}
+.grid button.done{background:var(--brand2);border-color:#b9d6c8;color:var(--brand)}
+.grid button.cur{outline:2px solid var(--brand);outline-offset:1px}
+.grid button.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+.qwrap{display:grid;gap:16px}
+.qwrap.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media(max-width:1000px){.qwrap.split{grid-template-columns:minmax(0,1fr)}}
+.passage{max-height:68vh;overflow:auto}
+.passage p{margin:.5em 0;text-indent:2em;font-size:18px;line-height:1.9}
+.qno{font-weight:700;color:var(--brand)}
+.qtext{font-size:19px;line-height:1.9;margin:8px 0 12px}
+.qtext u{text-decoration:none;font-weight:700;color:var(--brand)}
+.ask{font-size:18px;font-weight:500;margin:6px 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:48px;background:var(--paper)}
+.opt input{width:20px;height:20px;accent-color:var(--brand);flex:none}
+.opt b{color:var(--mute);width:1.2em}
+.opt span{font-size:18px}
+.opt.sel{border-color:var(--brand);background:var(--brand2)}
+.parts{list-style:none;margin:6px 0 12px;padding:0}.parts li{font-size:18px;padding:4px 0}.parts b{color:var(--mute);margin-right:10px}
+.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border-radius:10px}
+.bank{background:var(--bg);border:1px dashed var(--line)}
+.line{background:var(--paper);border:2px solid var(--brand);margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 14px;font-size:19px;min-height:44px}
+.line .chip{background:var(--brand2);border-color:#b9d6c8}
+.word{font-weight:700;font-size:20px;color:var(--brand);border-bottom:3px solid var(--brand)}
+.count{font-size:14px;color:var(--mute);text-align:right}
+/* nói */
+.stage{max-width:900px;margin:auto;padding:16px}
+.phase{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.big{font:700 44px/1 "Be Vietnam Pro",sans-serif;font-variant-numeric:tabular-nums}
+.rec-dot{width:16px;height:16px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.meter{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;flex:1;min-width:120px}
+.meter i{display:block;height:100%;width:0;background:var(--brand);transition:width .1s}
+.readtext p{font-size:20px;line-height:2;margin:.4em 0;text-indent:2em}
+.task-img{width:100%;max-width:560px;border-radius:12px;display:block;margin:10px auto}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.steps span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.steps span.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.steps span.ok{background:var(--brand2);color:var(--brand);border-color:#b9d6c8}
+/* che màn hình khi rời bài */
+.shield{position:fixed;inset:0;z-index:100;background:rgba(20,22,26,.92);color:#fff;display:grid;place-items:center;padding:24px;text-align:center}
+.shield .card{color:var(--ink);max-width:520px}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(20,22,26,.55);display:grid;place-items:center;padding:16px}
+.modal .card{max-width:480px;width:100%}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:15;opacity:.06;background-repeat:repeat}
+body.exam{user-select:none;-webkit-user-select:none}
+body.exam textarea{user-select:text;-webkit-user-select:text}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:110;background:#1b1d22;color:#fff;border-radius:10px;padding:10px 16px;font-size:15px;max-width:90vw}
+</style>
+</head>
+<body>
+<div id="app"><div class="center"><p class="mute">Đang tải…</p></div></div>
+<div id="wm" class="wm hide"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

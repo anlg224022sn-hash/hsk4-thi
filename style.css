@@ -1,0 +1,30 @@
+/* HSK4 · Thi giữa khoá — giao diện dùng chung cho trang học viên và trang giáo viên */
+:root{color-scheme:light;--bg:#f6f5f1;--paper:#fff;--ink:#1b1d22;--mute:#5d6270;--line:#dedbd2;--brand:#1f5e4a;--brand2:#e7f1ec;--red:#c0362c;--redbg:#fdecea;--warn:#a86400;--warnbg:#fff4dd;--ok:#1f7a3a;--okbg:#e3f3e7}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.zh,.zh *{font-family:"Noto Sans SC","Be Vietnam Pro",sans-serif}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-weight:600}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.opt:focus-within{outline:3px solid #7fb8a3;outline-offset:2px}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px}
+textarea{resize:vertical;line-height:1.7}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.hide{display:none!important}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--brand2);color:var(--brand);white-space:nowrap}
+.pill.red{background:var(--redbg);color:var(--red)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}
+.notice{border-radius:10px;padding:10px 14px;font-size:15px}
+.notice.warn{background:var(--warnbg);color:#6b4100}.notice.err{background:var(--redbg);color:#7c1f17}.notice.ok{background:var(--okbg);color:#14532a}
+.center{min-height:100%;display:grid;place-items:center;padding:24px 16px}
+.narrow{width:100%;max-width:560px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chấm thi HSK4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top .in{max-width:1240px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:19px}
+.wrap{max-width:1240px;margin:auto;padding:18px 16px 60px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;padding:8px 12px;border-radius:8px;font-weight:600;color:var(--mute);min-height:40px}
+.tabs button.on{background:var(--brand2);color:var(--brand)}
+.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:860px){.settings{grid-template-columns:minmax(0,1fr)}}
+.switch{display:flex;align-items:center;gap:10px;font-weight:600}
+.switch input{width:46px;height:26px;appearance:none;background:#cfd3d8;border-radius:999px;position:relative;cursor:pointer;transition:.2s;flex:none}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked{background:var(--brand)}.switch input:checked::after{left:23px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600;background:var(--bg)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c4c8ce;margin-right:6px}
+.dot.on{background:#2bb673}
+.scroll{overflow-x:auto}
+.it{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.it .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.ans{font-size:18px;background:var(--bg);border-radius:8px;padding:8px 12px;margin:6px 0;white-space:pre-wrap}
+.ref{font-size:14px;color:var(--mute)}
+.ai{font-size:14px;background:#f3f0ff;color:#3b2f7a;border-radius:8px;padding:6px 10px;margin:6px 0}
+.score{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.score input{width:96px;min-height:40px}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) 110px 110px;gap:6px 10px;align-items:center;font-size:15px}
+.crit .h{font-size:12px;color:var(--mute);font-weight:600}
+.diff{font-size:18px;line-height:1.9}
+.diff .miss{background:var(--redbg);color:var(--red);border-radius:3px}
+.sumbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.sumbar div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sumbar b{display:block;font-size:28px;line-height:1.1}
+@media(max-width:700px){.sumbar{grid-template-columns:repeat(2,minmax(0,1fr))}.crit{grid-template-columns:minmax(0,1fr) 90px 90px}}
+.rbar{height:14px;background:var(--bg);border-radius:4px;overflow:hidden}.rbar i{display:block;height:100%;background:var(--brand)}
+.qgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.qgrid span{font-size:12px;text-align:center;border-radius:6px;padding:4px 0;background:var(--okbg);color:var(--ok);font-weight:600}
+.qgrid span.x{background:var(--redbg);color:var(--red)}
+.savebar{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:5}
+</style>
+</head>
+<body>
+<div id="app"><div class="center"><p class="mute">Đang tải…</p></div></div>
+<script src="config.js"></script>
+<script src="teacher.js"></script>
+</body>
+</html>
