@@ -370,6 +370,16 @@
     document.getElementById('prog').textContent = 'Đã làm ' + done + '/' + list.length;
   }
 
+  // cập nhật trạng thái ô câu hỏi mà không vẽ lại (tránh mất cú bấm khi ô nhập vừa mất tiêu điểm)
+  function markNav(k) {
+    var list = S['list' + k], done = 0;
+    document.querySelectorAll('#nav button[data-i]').forEach(function (b) {
+      var x = list[Number(b.dataset.i)], a = answered(k, x); if (a) done++;
+      b.classList.toggle('done', a);
+    });
+    var pg = document.getElementById('prog'); if (pg) pg.textContent = 'Đã làm ' + done + '/' + list.length;
+  }
+
   function optsHtml(k, x) {
     var name = 'o_' + x.id;
     return '<div class="opts" role="radiogroup">' + x.perm.map(function (orig, j) {
@@ -429,8 +439,7 @@
       var cnt = document.getElementById('cnt');
       var upd = function () { var n = hanCount(ta.value); cnt.textContent = n + ' chữ Hán' + (x.minChars ? ' / tối thiểu ' + x.minChars : ''); cnt.style.color = x.minChars && n < x.minChars ? 'var(--warn)' : ''; };
       upd();
-      ta.oninput = function () { S.answers.W[x.id] = ta.value.slice(0, 2000); S.dirty[x.id] = 1; upd(); };
-      ta.onblur = function () { renderNav(k); };
+      ta.oninput = function () { S.answers.W[x.id] = ta.value.slice(0, 2000); S.dirty[x.id] = 1; upd(); markNav(k); };
     }
     el.scrollIntoView({ block: 'start' });
   }
