@@ -63,13 +63,13 @@
       return '<tr><td><span class="dot' + (online ? ' on' : '') + '" title="' + (online ? 'Đang trực tuyến' : '') + '"></span><b style="white-space:nowrap">' + esc(s.name) + '</b><div class="small mute">' + esc(s.code) + '</div></td>' +
         '<td>' + esc(s.statusText) + (s.violations ? ' <span class="pill ' + (s.violations >= 3 ? 'red' : 'warn') + '">Rời bài ' + s.violations + '</span>' : '') + '</td>' +
         '<td class="num">' + num(s.R) + '</td><td class="num">' + num(s.W) + '</td><td class="num">' + num(s.S) + '</td><td class="num"><b>' + num(s.total) + '</b></td>' +
-        '<td>' + (s.status === 'done' ? (s.pending ? '<span class="pill warn">Chờ duyệt ' + s.pending + '</span>' : '<span class="pill ok">Đã duyệt</span>') + (s.aiError ? ' <span class="pill red" title="' + esc(s.aiError) + '">Lỗi chấm gợi ý</span>' : (!s.aiDone ? ' <span class="pill">Đang chấm gợi ý…</span>' : '')) : '') + '</td>' +
+        '<td>' + (s.status === 'done' ? (s.pending ? '<span class="pill warn">Chờ duyệt ' + s.pending + '</span>' : '<span class="pill ok">Đã duyệt</span>') + (s.aiError ? ' <span class="pill red" title="' + esc(s.aiError) + '">Lỗi chấm gợi ý</span>' : (!s.aiDone ? ' <span class="pill">' + (d.apiKey ? 'Đang chấm gợi ý…' : 'Chưa có gợi ý') + '</span>' : '')) : '') + '</td>' +
         '<td style="white-space:nowrap"><button class="btn small" data-open="' + esc(s.code) + '">Xem / chấm</button> <select data-act="' + esc(s.code) + '" aria-label="Thao tác khác" style="width:auto;min-height:40px"><option value="">Thao tác…</option><option value="unlock">Cho đăng nhập lại (đổi máy)</option><option value="reopen">Mở lại phần đang dở</option><option value="full">Xoá bài làm, cho thi lại</option><option value="del">Xoá học viên</option></select></td></tr>';
     }).join('');
     $app.innerHTML = shell(
       '<div class="settings"><div class="card"><label class="switch"><input type="checkbox" id="open"' + (d.open ? ' checked' : '') + '> Mở phòng thi</label><p class="small mute" style="margin:6px 0 0">Khi tắt, học viên không đăng nhập được.</p></div>' +
       '<div class="card"><label class="switch"><input type="checkbox" id="pub"' + (d.published ? ' checked' : '') + '> Công bố điểm</label><p class="small mute" style="margin:6px 0 0">Học viên xem điểm bằng mã thi ở mục "Xem kết quả thi".</p></div>' +
-      '<div class="card"><b>Dữ liệu</b><p class="small" style="margin:6px 0 0"><a href="' + esc(d.sheetUrl) + '" target="_blank" rel="noopener">Mở Google Sheet kết quả</a> · <a href="' + esc(d.folderUrl) + '" target="_blank" rel="noopener">Thư mục ghi âm</a></p>' + (d.apiKey ? '' : '<p class="notice warn small" style="margin-top:8px">Chưa có khoá API Claude: vào tab Cài đặt.</p>') + '</div></div>' +
+      '<div class="card"><b>Dữ liệu</b><p class="small" style="margin:6px 0 0"><a href="' + esc(d.sheetUrl) + '" target="_blank" rel="noopener">Mở Google Sheet kết quả</a> · <a href="' + esc(d.folderUrl) + '" target="_blank" rel="noopener">Thư mục ghi âm</a></p>' + (d.apiKey ? '' : '<p class="small mute" style="margin:8px 0 0">Điểm gợi ý: sau khi thi, nhắn Claude "chấm bài" trong cuộc trò chuyện.</p>') + '</div></div>' +
       '<div class="row" style="margin-bottom:10px"><h2 style="font-size:22px">Học viên (' + d.students.length + ')</h2><span class="spacer"></span><button class="btn" id="csv">Tải bảng điểm (.csv)</button><button class="btn" id="rf">Làm mới</button></div>' +
       '<div class="scroll"><table><thead><tr><th>Học viên</th><th>Trạng thái</th><th class="num">Đọc</th><th class="num">Viết</th><th class="num">Nói</th><th class="num">Tổng</th><th>Chấm</th><th></th></tr></thead><tbody>' +
       (rows || '<tr><td colspan="8" class="mute">Chưa có học viên. Thêm danh sách ở bên dưới.</td></tr>') + '</tbody></table></div>' +
@@ -116,7 +116,7 @@
 
   function settings() {
     var d = T.data;
-    $app.innerHTML = shell('<div class="card narrow"><h2 style="font-size:22px">Khoá API Claude</h2><p class="mute">Dùng để Claude tự chấm gợi ý phần Viết và phần Nói sau khi học viên nộp bài. Khoá được lưu trong Apps Script của thầy, không hiện lại ở đây.</p>' +
+    $app.innerHTML = shell('<div class="card narrow"><h2 style="font-size:22px">Khoá API Claude</h2><p class="mute">Không bắt buộc. Khi chưa có khoá, thầy nhắn Claude "chấm bài" trong cuộc trò chuyện để có điểm gợi ý. Nếu sau này muốn Claude tự chấm ngay khi học viên nộp bài, dán khoá API vào đây (khoá được lưu trong Apps Script của thầy, không hiện lại).</p>' +
       '<p>' + (d.apiKey ? '<span class="pill ok">Đã có khoá</span>' : '<span class="pill warn">Chưa có khoá</span>') + '</p>' +
       '<label for="k" class="small mute">Dán khoá API mới (bắt đầu bằng sk-ant-…)</label><input type="password" id="k" autocomplete="off">' +
       '<div class="row" style="margin-top:10px"><button class="btn pri" id="save">Lưu khoá</button>' + (d.apiKey ? '<button class="btn" id="rm">Xoá khoá</button>' : '') + '</div></div>');
@@ -153,7 +153,7 @@
     var d = T.d, st = d.st, ex = d.exam, g = st.grade || { W: {}, S: {} }, auto = st.auto || {}, sc = d.scores;
     var rAns = (st.sec && st.sec.R && st.sec.R.answers) || {}, wAns = (st.sec && st.sec.W && st.sec.W.answers) || {}, tasks = (st.sec && st.sec.S && st.sec.S.tasks) || {};
     var head = '<div class="row"><button class="btn ghost" id="back">← Danh sách</button><h2 style="font-size:24px">' + esc(st.name) + ' <span class="mute" style="font-size:16px">' + esc(st.code) + '</span></h2><span class="spacer"></span>' +
-      '<button class="btn" id="ai">Chấm gợi ý lại bằng Claude</button></div>' +
+      ((T.data && T.data.apiKey) ? '<button class="btn" id="ai">Chấm gợi ý lại bằng Claude</button>' : '') + '</div>' +
       (st.aiError ? '<p class="notice err" style="margin-top:10px">Lỗi chấm gợi ý: ' + esc(st.aiError) + '</p>' : '') +
       ((st.violations || []).length || (st.violationsPrev || []).length ? '<p class="notice warn" style="margin-top:10px">Rời bài thi: ' + (st.violations || []).concat(st.violationsPrev || []).map(function (v) { return new Date(v[0]).toLocaleTimeString('vi-VN') + ' (' + ({ roi_tab: 'chuyển tab', roi_cua_so: 'rời cửa sổ' }[v[1]] || v[1]) + ', phần ' + v[2] + ')'; }).join(' · ') + (st.forced ? '. Bài đã bị nộp tự động.' : '') + '</p>' : '') +
       '<div class="sumbar"><div>Đọc<b>' + num(sc.R) + '</b><span class="small mute">' + (auto.Rcorrect || 0) + '/50 câu đúng</span></div><div>Viết<b id="sW">' + num(sc.W) + '</b></div><div>Nói<b id="sS">' + num(sc.S) + '</b></div><div>Tổng kết<b id="sT" style="color:var(--brand)">' + num(sc.total) + '</b><span class="small mute" id="pend">' + (sc.wPending + sc.sPending ? 'Còn ' + (sc.wPending + sc.sPending) + ' mục chờ duyệt' : 'Đã duyệt hết') + '</span></div></div>';
@@ -199,7 +199,7 @@
     $app.innerHTML = shell(head + rd + wr + sp + cm) + '<div class="savebar"><span class="small mute" id="dirty">Chưa có thay đổi</span><span class="spacer"></span><button class="btn pri" id="save">Lưu điểm</button></div>';
     bindShell();
     document.getElementById('back').onclick = function () { T.detail = null; dashboard(); };
-    document.getElementById('ai').onclick = async function () {
+    var aiBtn = document.getElementById('ai'); if (aiBtn) aiBtn.onclick = async function () {
       this.disabled = true; this.textContent = 'Claude đang chấm… (khoảng 30–60 giây)';
       try { await api('tGrade', { code: st.code }); toast('Đã chấm gợi ý xong'); } catch (e) { toast(e.message); }
       openDetail(st.code);
